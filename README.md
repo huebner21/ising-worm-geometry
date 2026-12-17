@@ -2,12 +2,12 @@
 
 K. Hübner · Mathematical physics · 17 December 2026
 
-[Paper (PDF)](paper/Paper-I.pdf) · [TeX](paper/main.tex) · [Lean sources](Worm/) · [Formalization scope](FORMALIZATION.md) · [Checks and logs](checks/)
+[Paper (PDF)](paper/Paper-I.pdf) · [TeX](paper/main.tex) · [Lean sources](https://github.com/huebner21/ising-worm-geometry/tree/main/Worm) · [Formalization scope](FORMALIZATION.md) · [Checks and logs](https://github.com/huebner21/ising-worm-geometry/tree/main/checks)
 
-The paper gives a two-sided cut formula for inverse susceptibility on the infinite fixed-source worm graph. A closed joint numerical range determines the return coordinate. Removing returns and fixing the occupied source spoke produces two contact arcs. The outer real spectral edge $\lambda_*$ of a fixed rational companion operator satisfies
-$$
-K_c=\operatorname{arctanh}(\lambda_*^{-2}).
-$$
+The paper gives a two-sided cut formula for inverse susceptibility on the infinite fixed-source worm graph. A closed joint numerical range determines the return coordinate. Removing returns and fixing the occupied source spoke produces two contact arcs. The outer real spectral edge λ<sub>∗</sub> of a fixed rational companion operator determines the critical coupling.
+
+**K<sub>c</sub> = arctanh(λ<sub>∗</sub><sup>−2</sup>).**
+
 The reduction to coupled path trees is exact. Evaluating the spectral edge independently in three dimensions remains open. The explicit two-dimensional value uses a planar criticality theorem.
 
 ## Build and verification
