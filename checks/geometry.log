@@ -1,0 +1,4 @@
+PASS 21760 exhaustive cuts on cycles of lengths 3 to 6 at four activities
+PASS 32 star completions, largest toggle 14 edges
+PASS cubic support 751 states, degrees [1, 3, 5] 4 signed rational values, killed and exterior terms
+PASS 20 squares among 625 continuations, rational Schur identity for 138 low and 14 high states at 3 parameters

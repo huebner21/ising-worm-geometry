@@ -1,0 +1,6 @@
+PASS t=b=sqrt(2)-1, edge^2=1+sqrt(2), quartic, mean degree=4-2sqrt(2)
+PASS square torus 1 by 1 even sets 4 signed winding sum (0, 0)
+PASS square torus 2 by 2 even sets 32 signed winding sum (0, 0)
+PASS square torus 3 by 3 even sets 1024 signed winding sum (0, 0)
+PASS square torus 4 by 4 even sets 131072 signed winding sum (0, 0)
+PASS square sector: 6 closed paths in 81 four-step continuations

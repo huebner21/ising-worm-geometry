@@ -1,0 +1,538 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\ifdefined\pdfinterwordspaceon\pdfinterwordspaceon\fi
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath,microtype}
+\usepackage{graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{deep}{HTML}{006B60}
+\usepackage[colorlinks,linkcolor=deep,citecolor=deep,urlcolor=deep,pdfauthor={K. Hübner},pdftitle={Inverse susceptibility and a circular arc for the cubic Ising model}]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{deep}}{\thesubsection}{.65em}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Cubic Ising model \enspace / \enspace Worm geometry}
+\fancyhead[R]{\small\color{deep}K. H\"ubner}
+\fancyfoot[L]{\footnotesize\color{ink}17 December 2026}\fancyfoot[R]{\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\E}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathop{}\!{\rm d}}
+\newcommand{\s}{s_b}
+\newcommand{\invchi}{q(b)}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\bs}{b_*}
+\newcommand{\ts}{t_c}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\atanh}{\operatorname{arctanh}}
+\allowdisplaybreaks
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+{\LARGE\color{ink}\bfseries Inverse susceptibility and a circular arc\\[3pt]
+for the cubic Ising model\par}
+\vspace{7pt}
+{\large\bfseries K. H\"ubner}\quad
+{\small\href{mailto:k.a.huebner@web.de}{k.a.huebner@web.de}
+\quad\textbar\quad
+\href{https://orcid.org/0009-0001-6425-9527}{ORCID 0009-0001-6425-9527}}\par
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+For the zero-field nearest-neighbour Ising ferromagnet on the simple cubic lattice, we express inverse susceptibility as both an infimum and a supremum over finite sets on the infinite worm graph. The return fraction on any such set differs from inverse susceptibility by at most its relative boundary conductance, with optimal uniform coefficient. The estimate determines the limiting head masses at circular contacts. Forbidding returns and fixing one occupied bond at the source leaves two contact arcs. Their endpoints determine the critical coupling and the entire real spectrum of a fixed bounded operator. The characterization is infinite-dimensional. A planar criticality theorem evaluates the square-lattice endpoint.
+
+\section{From return probabilities to the critical point}
+On a finite transitive lattice, the probability that a worm at equilibrium has its head at its source is the inverse susceptibility \cite{cg,dgs}. On the infinite lattice the total weight of finite configurations diverges for every coupling $K>0$. Does the return fraction still have a limit?
+
+Let $\pi(S)$ be the weight of a finite nonempty set of configurations, $S_0$ its subset with the head at the source, and $C(S)$ the conductance across its boundary. At fixed $K>0$, Theorem~\ref{th:cut} implies that \emph{every} sequence of such sets satisfies
+\[
+ \frac{C(S_n)}{\pi(S_n)}\longrightarrow0
+ \quad\Longrightarrow\quad
+ \frac{\pi((S_n)_0)}{\pi(S_n)}\longrightarrow\frac1{\chi(K)} .
+\]
+This includes the case $\chi(K)=\infty$. The proof refines the finite worm exchange of Feng, Guo and Zhang \cite[Lemma 18]{fgz}. We compare the return mass with the full measure by exchanging an open path. Keeping track of the crossed bond gives the sharp uniform coefficient in \eqref{eq:cut}.
+
+Theorem~\ref{th:height} shows that all sequences approaching the same point of the unit circle give the same limiting return coordinate. Forbidding returns and prescribing the sole occupied bond at the source gives the operator $W$ of Section~4. By Theorem~\ref{th:arc},
+\[
+ u\pm i\sqrt{1-u^2}\in\overline{\{\la f,Wf\ra:\|f\|=1\}}
+ \quad\Longleftrightarrow\quad |u|\le e^{-2K_c}
+ \qquad(-1\le u\le1).
+\]
+Theorem~\ref{th:real} converts the arcs into the real spectrum of a fixed operator. Section~8 discusses earlier constructions of random bond sets with a single odd vertex at the origin \cite{hk,pan}. Corollary~\ref{cor:six} gives a converse. For every such law with equal incident bond marginals satisfying the six conditional identities \eqref{eq:six}, the mean degree at the origin is at least $3(1-e^{-2K_c})$, and equality is attained.
+
+\begin{center}
+\begin{minipage}{.84\linewidth}
+\includegraphics[width=\linewidth]{arc-geometry.pdf}\\[-1pt]
+\small\textbf{Figure 1.} At $b_*=e^{-2K_c}$ the first-quadrant contact arc ends (left) and inverse susceptibility begins to rise (right). Both panels are schematic.
+\end{minipage}
+\end{center}
+
+\clearpage
+
+\section{The model and the cut formula}\label{sec:cut}
+On $\Z^3$ take spins $\sigma_x=\pm1$ at zero field with weight $\exp(K\sum_{\{x,y\}}\sigma_x\sigma_y)$, counting each nearest-neighbour bond once. The coupling $K$ is dimensionless. Write $K_c=\inf\{K\ge0:m^+(K)>0\}$ for the threshold of positive plus-state magnetization, $G_K$ for the free two-point function and $\chi(K)=\sum_x G_K(0,x)$, including the term at zero. Put
+\[
+ t=\tanh K,\qquad b=e^{-2K}=\frac{1-t}{1+t},\qquad
+ \s=\sqrt{1-b^2},\qquad \bs=e^{-2K_c},\qquad \ts=\tanh K_c .
+\]
+Set $q(b)=1/\chi(K)$ with $1/\infty=0$, $q(0)=0$ and $q(1)=1$.
+
+For a bond set $F$ let $\partial F$ be its vertices of odd degree. Form
+\[
+ \V=\{(F,x): |F|<\infty,\ x\in\Z^3,\ \partial F=\{0\}\triangle\{x\}\}.
+\]
+Disconnected even components are allowed. The moving vertex $x$ is called the head. For each of its six incident bonds $e=xy$, a step crosses $e$ and toggles it, giving $(F\triangle\{e\},y)$. Denote the undirected graph edges by $\E$. For $v=(F,x)$ let $F_v=F$, $x_v=x$, and set, for $0<t\le1$,
+\[
+ \pi(v)=t^{|F_v|},\qquad
+ c(v,w)=\frac{t^{\max(|F_v|,|F_w|)}}{1+t},\qquad
+ C(S)=\sum_{\substack{v\in S,\ w\notin S\\v\sim w}}c(v,w).
+\]
+Here $\pi$ is unnormalized, $\pi(S)=\sum_{v\in S}\pi(v)$ and $S_0=\{v\in S:x_v=0\}$. Each cut edge is counted once. In particular $C$ includes no factor $1/6$.
+
+\begin{thm}[Cut formula]\label{th:cut}
+For every finite nonempty $S\subset\V$,
+\begin{equation}
+ \big|\pi(S_0)-q(b)\pi(S)\big|\le C(S). \label{eq:cut}
+\end{equation}
+The coefficient of $C(S)$ is optimal uniformly over $0<t\le1$. The same sequence of finite sets gives equality in the limit in both formulas
+\begin{equation}
+ q(b)=\inf_S\frac{\pi(S_0)+C(S)}{\pi(S)}
+     =\sup_S\frac{\pi(S_0)-C(S)}{\pi(S)}. \label{eq:vari}
+\end{equation}
+\end{thm}
+\noindent The extrema range over all nonempty finite subsets of $\V$, with no restriction on the head positions or the shapes of the bond sets.
+
+\subsection{Finite rows and their normalization}
+Write $Q_n=[-n,n]^3\cap\Z^3$ with all induced bonds and free boundary. On a finite cube $\Lambda$ put
+\[
+ A_\Lambda=\sum_{\partial H=\varnothing}t^{|H|},\quad
+ G_\Lambda(y,x)=\frac{\sum_{\partial H=\{y\}\triangle\{x\}}t^{|H|}}{A_\Lambda},
+ \qquad W_\Lambda(y)=\sum_{x\in\Lambda}G_\Lambda(y,x),
+\]
+where $H\subseteq E(\Lambda)$. The spin expansion of $\prod_{ij}(1+t\sigma_i\sigma_j)$ gives the displayed pair formula. We abbreviate $A_{Q_n},G_{Q_n},W_{Q_n}(0)$ by $A_n,G_n,W_n$. By ferromagnetic correlation monotonicity \cite{ks}, $W_n\uparrow\chi$ and $1\le W_n\le (2n+1)^3$.
+
+Sharpness \cite[Section 2]{dct} gives $\chi<\infty$ for $K<K_c$, since the free correlations are bounded by the plus correlations. At $K_c$ the free-box exit sum $E_n$ of Section~2.3 satisfies $\ts E_n\ge1$. Otherwise continuity of this finite sum would give the finite-set criterion just above $K_c$. Since $E_n$ is bounded by six times the infinite-volume mass on shell $n$, these masses cannot be summable. Monotonicity then gives $\chi=\infty$ for $K\ge K_c$. No critical exponent is assumed.
+
+For each fixed $m\ge1$ there is a subsequence $n\to\infty$ with
+$W_{n+m}/W_{n-m}\to1$. Otherwise iteration with stride $2m$ contradicts the polynomial upper bound. Translating nested boxes gives
+$W_{n-m}\le W_{Q_n}(y)\le W_{n+m}$ for $y\in Q_m$. Thus the normalized rows $W_{Q_n}(y)/W_n$ tend to one simultaneously there.
+
+For $e=yz$ define $L_\Lambda(y,e)$ as $W_\Lambda(y)$ with the numerator sums restricted to $H$ omitting $e$ and the same denominator $A_\Lambda$. Toggling $e$ gives
+\[
+ W_\Lambda(y)=L_\Lambda(y,e)+t L_\Lambda(z,e),\qquad
+ L_\Lambda(y,e)=\frac{W_\Lambda(y)-t W_\Lambda(z)}{1-t^2}
+\]
+for $0<t<1$. On the chosen subsequence, $L_{Q_n}(y,e)/W_n\to1/(1+t)$ for both orientations of every bond in $Q_m$.
+
+\subsection{Exchange along a path}
+Fix $S$. Choose $m$ containing the heads and bonds of $S$ and its neighbours. In $\Lambda=Q_n$ start all pairs $(F,H)$ with $F$ even and $\partial H=\{0\}\triangle\{x\}$ for any $x\in\Lambda$. Give each pair mass
+\[
+             \frac{t^{|F|+|H|}}{A_n W_n}.
+\]
+Choose a deterministic simple path from $0$ to $x$ in $F\triangle H$, using only this difference. The two odd vertices force such a path when $x\ne0$. At $x=0$ use the empty path. Toggle both sets on each successive edge. The first graph traces a walk in $\V$ from head $0$ to head $x$. The mass and the symmetric difference are invariant. The terminal pairs are exactly all pairs with the first graph of boundary $\{0\}\triangle\{x\}$ and the second even, each once, by reversing the exchange. Thus at a first state $v$ the starting and ending masses are respectively $\pi(v)\one_{\{x_v=0\}}$ and $\pi(v)/W_n$.
+
+Consider one oriented step $v\to w$ with head moving from $y$ to $z$ on $e$. The current second graph $H'$ has boundary $\{y\}\triangle\{x\}$. Given $v$ and $H'$, this identifies $x$, the entire path by the invariant difference, and the step by simplicity. Reversing the prefix recovers the starting pair. Hence no second graph is counted twice for this step. The two graphs disagree on $e$. If $e\in F_v$, the admissible second graphs omit $e$. Otherwise toggle $e$ out of $H'$, moving the source $y$ to $z$ and extracting a weight $t$. The mass crossing in this direction is therefore at most
+\[
+ \frac{\pi(v)}{W_n}
+ \begin{cases}
+ L_\Lambda(y,e),& e\in F_v,\\
+ t L_\Lambda(z,e),& e\notin F_v .
+ \end{cases}
+\]
+In either orientation the bound tends to $c(v,w)$. The net outward flux equals starting mass in $S$ minus ending mass in $S$. On each cut edge the absolute difference of the two nonnegative flows is at most their maximum. Passing to the subsequence proves \eqref{eq:cut}, with no extra factor of two. At $t=1$ take $t\uparrow1$ for fixed $S$, using $q=0$ near this end.
+
+\subsection{Sharpness of the two variational bounds}
+Let $S_n$ contain all states in $Q_n$ with every bond in $E(Q_n)$. Then $\pi(S_n)=A_nW_n$ and $\pi((S_n)_0)=A_n$. Write
+\[
+ E_n=\sum_{\substack{y\in Q_n,\ z\notin Q_n\\y\sim z}}G_n(0,y).
+\]
+Only additions across the boundary leave $S_n$, so $C(S_n)=t A_n E_n/(1+t)$. By monotonicity, $E_n\le6(W_n-W_{n-1})$. On a slow subsequence with $m=1$, $E_n/W_n\to0$. Both quotients in \eqref{eq:vari} converge to $q(b)$, which proves \eqref{eq:vari}.
+
+To see optimality take $S=\{(\varnothing,0)\}$. Its six exits give $C(S)=6t/(1+t)$. By comparison with a single bond \cite{ks}, $G_K(0,e)\ge t$ for every neighbour $e$ of zero. Thus $\chi\ge1+6t$ and
+\[
+ 1\ \ge\ \frac{1-q(b)}{6t/(1+t)}
+ \ \ge\ \frac{1+t}{1+6t}\ \longrightarrow\ 1
+ \qquad(t\downarrow0).
+\]
+This proves the uniform assertion in Theorem~\ref{th:cut}.
+
+\section{Recovering inverse susceptibility from the circle}
+On $\ell^2(\V)$ let $A$ be adjacency, $D(v)=\deg_{F_v}(x_v)$ and $R(v)=\one_{\{x_v=0\}}$, with the latter two acting diagonally. Put
+\[
+ X=I-D/3,\qquad Y=A/6,\qquad H_b=bX+\s Y .
+\]
+These bounded self-adjoint operators use counting measure. Write $\mathcal J$ for the closure of triples $(u,v,r)=(\la X\ra_f,\la Y\ra_f,\la R\ra_f)$ over complex unit vectors $f$, where $\la B\ra_f=\la f,Bf\ra$ and the inner product is linear in its second slot. No convex hull is taken.
+
+\begin{thm}[Unique return coordinate]\label{th:height}
+The projection of $\mathcal J$ lies in $u^2+v^2\le1$. For every $(u,v,r)\in\mathcal J$ and $0\le b\le1$,
+\begin{equation}
+ |r-q(b)|\le 3\sqrt{(1-bu)^2-(1-b^2)v^2}. \label{eq:coarea}
+\end{equation}
+Over each point $(b,\pm\s)$ for $-1\le b\le1$ the fibre consists of precisely $q(|b|)$. In particular $|q(b)-q(a)|\le3|b-a|$ on $[0,1]$, with optimal constant $3$.
+\end{thm}
+\begin{proof}
+For $-1<b<1$ put $t=(1-b)/(1+b)$, now allowing $t>1$. Order adjacent states by bond count, writing $v_-$ for the smaller. Direct expansion gives
+\begin{equation}
+ 3(1+t)\la f,(I-H_b)f\ra
+ =\sum_{\{v_-,v_+\}\in\E}|f(v_+)-\sqrt t\,f(v_-)|^2. \label{eq:squares}
+\end{equation}
+Indeed the diagonal is $D+t(6-D)$ and the off-diagonal part is $-\sqrt t A$. Conjugating by $(-1)^{|F_v|}$ reverses the sign of $Y$. Including limits covers every supporting direction of the unit disk, proving the disk assertion and $-I\le H_b\le I$.
+
+For $0\le b<1$ and finitely supported unit $f$, let $g(v)=|f(v)|/\sqrt{\pi(v)}$. Integrate \eqref{eq:cut} over $\{v:g(v)^2>a\}$ for $a>0$. By the triangle inequality and Cauchy--Schwarz,
+\[
+ |r-q(b)|\le\sum_{\{i,j\}\in\E}c(i,j)|g(i)^2-g(j)^2|
+ \le\prod_{\pm}\left(\sum_{\{i,j\}\in\E}c(i,j)(g(i)\pm g(j))^2\right)^{1/2}.
+\]
+The two sums under the square roots equal $3(1-bu\pm\s\la Y\ra_{|f|})$ by \eqref{eq:squares}. Since $\la Y\ra_{|f|}\ge|v|$, this proves \eqref{eq:coarea}. Use density and closure, then continuity at $b=1$ ($\chi\to1$ as $K\downarrow0$, for example by the simple path upper bound).
+
+For existence take $f_n=\sqrt{\pi}\,\one_{S_n}/\sqrt{\pi(S_n)}$. Its expectation of $I-H_b$ is $C(S_n)/(3\pi(S_n))$, tending to zero on the slow subsequence. Its return coordinate tends to $q(b)$. The disk has a single point on the corresponding supporting line. The grading supplies the other sign, and the empty graph gives $b=1$. Substituting $(u,v)=(a,\sqrt{1-a^2})$ into \eqref{eq:coarea} gives the asserted Lipschitz bound and uniqueness. Since $6t/(1+t)=3(1-b)$, the singleton test in Section~2.3 gives $(q(1)-q(b))/(1-b)\to3$ as $b\uparrow1$.
+
+For the left semicircle, choose a large cube containing the heads in a given finite support strictly in its interior. Start with all its bonds. Pair the odd boundary vertices by paths in the exterior except at their endpoints, using an outward edge at each endpoint and connectedness of the exterior. Add these paths modulo two. Toggling the resulting finite even set preserves adjacency and every head location. It complements all incident bonds at the selected heads, sending $D$ to $6-D$ there. Thus $(u,v,r)\mapsto(-u,v,r)$ preserves $\mathcal J$ by finite approximation, as asserted.
+\end{proof}
+
+Define the scalar support function $M_b(h)=\sup\sigma(H_b+hR)$ for real $h$. The result above also yields a uniform first variation,
+\begin{equation}
+ 0\le M_b(h)-1-hq(b)\le 9h^2/2. \label{eq:slope}
+\end{equation}
+Indeed at deficit $d=1-bu-\s v\ge0$ the other factor in \eqref{eq:coarea} is at most two by the disk bound. Maximize $-d+3|h|\sqrt{2d}$ over $d\ge0$. The lower bound follows from the contact triple. Thus the derivative at $h=0$ recovers $q$ without choosing any particular sequence of almost maximizing vectors.
+
+\begin{cor}[An intrinsic endpoint]\label{cor:end}
+The function $b\mapsto\partial_h M_b(0)$ has a second-order Taylor expansion with Peano remainder at every point of $(0,1)$ except $\bs$. In a right neighbourhood of this point,
+\begin{equation}
+             c_1(b-\bs)^2\le q(b)\le3(b-\bs), \qquad c_1>0. \label{eq:af}
+\end{equation}
+\end{cor}
+\begin{proof}
+It vanishes on $[0,\bs]$ and is analytic for $\bs<b<1$ by subcritical pressure analyticity in coupling and field \cite{ott}. Here the field is dimensionless, and the pressure's second field derivative at zero is $\chi$. This identification also follows by integrating the finite-box field covariances, dominated at nonnegative field by the zero-field summable free correlations by GHS \cite{ghs} and monotonicity. For clarity, for each fixed field the averaged covariance sum converges by the bulk Gibbs limit and summable domination. Its limit is continuous at field zero by uniqueness there and the same domination. Twice integrating in field and taking the limit gives the identification.
+
+For $K\uparrow K_c$ the rigorous bound $\chi(K)\le C(K_c-K)^{-2}$ is Lemma A.1, equation (A.9), of Aizenman and Fern\'andez \cite{af}, with $s=3/2$ by (A.7) for this nearest-neighbour model. The change to $b$ is smooth with nonzero derivative. This gives the lower bound in \eqref{eq:af}, and Theorem~\ref{th:height} gives the upper bound. A two-sided Taylor polynomial through order two would be identically zero by the left interval, contradicting the lower bound.
+\end{proof}
+
+\subsection{Mass at a prescribed head position}
+The same construction identifies every fixed head coordinate. For $a\in\Z^3$ let $R_a$ be the indicator of $x=a$. For $0<t<1$, any unit vectors $f_j$ on the full graph with $\la H_b\ra_{f_j}\to1$ satisfy
+\begin{equation}
+ \lim_j\la R_a\ra_{f_j}=q(b)G_K(0,a).
+ \label{eq:profile}
+\end{equation}
+In particular the contact determines the two-point function through ratios of head masses when $\chi$ is finite. When $\chi$ diverges the mass in every fixed physical box vanishes.
+
+To prove this, fix $a$ and start the exchange of Section~2.2 with $\partial F=\{0\}\triangle\{a\}$, keeping $\partial H=\{0\}\triangle\{x\}$ and the previous denominator. Choose the path from $a$ to $x$ in $F\triangle H$, again empty for coincident endpoints. It is determined by the difference and the fixed $a$. The starting and ending masses at state $v$ are now $\pi(v)R_a(v)$ and $\pi(v)G_n(0,a)/W_n$. At head $y$ the second boundary is $\{0\}\triangle\{a\}\triangle\{y\}\triangle\{x\}$, still determining $x$. If the crossed edge is in the second colour remove it first as before, extracting $t$ and replacing $y$ by $z$. Drop the omission restriction. Toggling a fixed shortest path from $0$ to $a$ then reduces the second sum to an ordinary row at cost at most $t^{-\|a\|_1}$. Thus the same subsequence gives
+\[
+ \left|\pi(S\cap\{x=a\})-q(b)G_K(0,a)\pi(S)\right|
+ \le(1+t)t^{-\|a\|_1} C(S).
+\]
+Coarea gives \eqref{eq:coarea} with the left side replaced by
+$|\la R_a\ra_f-q(b)G_K(0,a)|$ and the right side multiplied by this fixed factor. It tends to zero at contact by the disk bound. This proves \eqref{eq:profile} for each $a$ without an interchange of an infinite sum and a limit.
+
+\section{Killing returns and determining both arcs}
+Let $\V_p\subset\V$ be the states with $x\ne0$ and exactly one occupied bond incident to $0$, namely $\{0,e_1\}$, where $e_1$ is the first coordinate vector. Compress $X,Y,H_b,A,D$ to this subspace, denoting compressions by a subscript $p$. In particular $D_p$ still counts all occupied incident bonds, including a possible bond to $0$, and takes values $1,3,5$. Set
+\[
+ P_b=(I+H_{b,p})/2,\qquad \delta(b)=1-\|P_b\|,\qquad W=X_p+iY_p .
+\]
+For $-1\le b\le1$, $P_b$ is a positive contraction with nonnegative entries. The closed numerical range here means the closure of unit-vector expectations of $W$.
+
+\begin{thm}[Two arcs and detachment]\label{th:arc}
+The intersection of the closed numerical range of $W$ with the unit circle is exactly
+\[
+                \{b\pm i\s: |b|\le\bs\}.
+\]
+For $\bs\le b\le1$,
+\begin{equation}
+ \frac{q(b)^2}{36}\ \le\ \delta(b)\ \le\
+ \sin^2\!\left(\frac{\arccos b-\arccos\bs}{2}\right). \label{eq:gap}
+\end{equation}
+In particular $\delta$ is differentiable at $\bs$ with zero derivative and admits no fourth-order Taylor expansion there.
+\end{thm}
+\begin{proof}
+By the disk bound, contact at $b+i\s$ is equivalent to $\delta(b)=0$, and the grading handles the lower half. Extending a vector on $\V_p$ by zero gives $r=0$. In \eqref{eq:coarea} the factor $1-bu+\s v$ is at most two, and the infimum of $1-bu-\s v$ is $2\delta(b)$. This proves the lower estimate for $b\ge0$.
+
+For $0\le b\le\bs$, hence $\ts\le t\le1$, write $U_n=S_n\cap\V_p$. For $n\ge2$ and $x\ne0$ in the cube,
+\begin{equation}
+  c_0 A_n G_n(0,x)\le \sum_{v\in U_n:\,x_v=x}\pi(v)\le A_n G_n(0,x) \label{eq:star}
+\end{equation}
+with $c_0>0$ uniform. Sort all two-source sets by the 32 possible odd spoke patterns at zero. For each pattern its difference from the prescribed one contains an even number of spokes. Complete that difference to an even set by pairing the remaining ends with paths in $Q_2\setminus\{0\}$, adding edges modulo two. Toggling the result preserves sources, is injective within each pattern and costs a uniformly bounded weight factor since $t\ge\ts>0$.
+
+Use $\sqrt\pi\,\one_{U_n}$ extended by zero in \eqref{eq:squares}. Its squared norm is at least $c_0 A_n(W_n-1)$. Internal squares vanish. The contribution from moves into zero is at most $6A_n$, and the exterior contribution at most $A_n E_n$. No other exits are possible. Since $W_n\to\infty$ and $E_n/W_n\to0$ on the slow subsequence, this gives contact. Testing the supporting direction $b$ on the contact at $\bs$ gives the upper estimate in \eqref{eq:gap}. Together with \eqref{eq:af} this bounds the deficit between positive multiples of $(b-\bs)^4$ and $(b-\bs)^2$ just to the right. The stated regularity follows from the zero interval to the left.
+
+To prove the reflection of punctured contact we first show escape of mass for any sequence approaching contact. At $b=\pm1$ the diagonal bound $\|X_p\|\le2/3$ excludes contact. For an interior contact let $f_j$ be finitely supported unit vectors on $\V_p$ with $\la H_{b,p}\ra_{f_j}\to1$. In \eqref{eq:squares} edges killed at $0$ contribute $t^{1-\one_{\{0,x_v\}\in F_v}}|f_j(v)|^2$ for heads adjacent to zero. Consequently the squared mass there tends to zero. Along any prescribed allowed step, \eqref{eq:squares} and Cauchy--Schwarz give
+\begin{equation}
+ \sum_{v\in B}\left||f_j(v')|^2-
+ t^{1-2\one_{e(v)\in F_v}}|f_j(v)|^2\right|=o(1), \label{eq:step}
+\end{equation}
+where $B$ is any set of starting states, the direction is fixed, $e(v)$ is the crossed edge and $v'$ the resulting state. Indeed the directed step is injective, the squared differences of the scaled amplitudes sum to $o(1)$ and the squared sums are bounded at fixed $t>0$. Propagation along finite paths in the punctured lattice shows that the mass at every fixed head tends to zero.
+
+Discard heads in $Q_3$ and renormalize, with $o(1)$ change in norm. For each remaining finite support use the even toggle in the proof of Theorem~\ref{th:height}, with the origin also in the interior of the large cube. Remove its six spokes at zero and pair their other ends in $Q_2\setminus\{0\}$ as above. The resulting finite even set contains every bond at the selected heads and none at zero. Toggling this fixed set is a permutation of $\V_p$ preserving adjacency. It sends $D_p$ to $6-D_p$ on the support. Thus a contact at $b$ yields one at $-b$, proving the claim in both directions.
+\end{proof}
+
+\section{A single real spectral edge}
+The numerical range and spectrum play different roles. First, the contact cannot be read from the peripheral spectrum of $W$.
+
+\begin{prop}\label{pr:strict}
+No nonzero vector attains a circular contact of $W$, and the spectral radius of $W$ is strictly less than one.
+\end{prop}
+\begin{proof}
+Equality in \eqref{eq:squares} forces a vector extended by zero to vanish at heads adjacent to zero and then along any path to such a head. This proves nonattainment. For the spectral statement the spectrum is in the closed numerical range, hence in the disk. If a point $\zeta=b+i\s$ of the unit circle were spectral, it would be a boundary point and would admit unit approximate eigenvectors $f_j$ by the resolvent bound. Explicitly, approach $\zeta$ radially from outside and normalize images of near norm-maximizers of the resolvents, whose norms diverge. The antiunitary $f(v)\mapsto(-1)^{|F_v|}\overline{f(v)}$ commutes with $W$ since the grading reverses $Y_p$. This covers the lower half-circle. By density take the $f_j$ finitely supported. We have $\la H_{b,p}\ra_{f_j}\to1$, hence $(I-H_{b,p})f_j\to0$ by positivity and boundedness. The real part of $\bar\zeta W$ is $H_{b,p}$. Subtracting its action from $\bar\zeta W f_j$ shows that the imaginary part also tends to zero on $f_j$. Rotating back gives
+\[
+                        \|(X_p-bI)f_j\|\longrightarrow0 .
+\]
+Thus $D_p$ under $|f_j|^2$ must concentrate at a single $d\in\{1,3,5\}$.
+
+This is impossible. By \eqref{eq:step} the heads escape every fixed cube. Pass to a subsequence and a single relative spoke pattern at the head of degree $d$ with mass bounded below outside $Q_3$. For $d=1,3$ choose two unoccupied spokes, and for $d=5$ two occupied ones. Join their ends by a fixed simple path in the translated $Q_2$ avoiding the head. Follow the resulting cycle. It misses zero, returns the head, and changes $d$ by two in absolute value. Each step is injective and preserves a positive lower bound on mass by \eqref{eq:step}, since $\min(t,t^{-1})>0$ is fixed. This contradicts concentration. Compactness of the spectrum now proves the strict assertion.
+\end{proof}
+
+Define on $\ell^2(\V_p)\oplus\ell^2(\V_p)$ the fixed bounded, generally non-self-adjoint operator
+\[
+ T=\begin{pmatrix}
+ 0&I\\ -D_p^{-1}(6I-D_p)&D_p^{-1} A_p
+ \end{pmatrix}.
+\]
+It has rational entries and no temperature input.
+
+\begin{thm}[Real spectrum]\label{th:real}
+The whole real spectrum, without real eigenvalues, is
+\begin{equation}
+ \sigma(T)\cap\R=[-1/\sqrt{\ts},-\sqrt{\ts}]\ \cup\
+                  [\sqrt{\ts},1/\sqrt{\ts}]. \label{eq:real}
+\end{equation}
+In particular, writing $\lambda_*=\max(\sigma(T)\cap\R)$,
+\begin{equation}
+ \boxed{\quad K_c=\atanh(\lambda_*^{-2}),\qquad
+ \bs=\frac{\lambda_*^2-1}{\lambda_*^2+1},\qquad
+ d_*=3(1-\bs)=\frac{6}{1+\lambda_*^2}.\quad} \label{eq:main}
+\end{equation}
+Here $d_*$ denotes the minimum limiting expected occupied head degree over sequences realizing the two circular arcs.
+\end{thm}
+\begin{proof}
+The equation $(\lambda I-T)(f,g)=(u,v)$ first gives $g=\lambda f-u$. Substitution gives
+\[
+ L(\lambda) f=D_p v+(\lambda D_p-A_p)u,\qquad
+ L(\lambda)=\lambda^2 D_p-\lambda A_p+6I-D_p .
+\]
+Since $D_p$ is invertible, bounded invertibility is equivalent for the two operators, as is triviality of the kernel. At zero $L(0)\ge I$. For real $\lambda\ne0$, set $b=(\lambda^2-1)/(\lambda^2+1)$. Direct multiplication gives
+\[
+ L(\lambda)=3(1+\lambda^2)
+  \big(I-bX_p-\sgn(\lambda)\s Y_p\big).
+\]
+The right side is positive semidefinite. The sign of $\lambda$ can be removed by the grading. Thus failure of invertibility is precisely $|b|\le\bs$ by Theorem~\ref{th:arc}. Solving for $\lambda^2$ yields \eqref{eq:real}. Nonattainment excludes kernels. Finally $D_p=3(I-X_p)$ gives the degree statement.
+\end{proof}
+
+\noindent Equation \eqref{eq:main} uses the largest \emph{real} spectral point of $T$. Every finite principal compression of $L(\lambda)$ is positive definite for real $\lambda$, by positivity and triviality of the kernel.
+
+\subsection{Rigidity and the essential numerical range}
+Suppose finite Hermitian $X',Y'$ have all joint expectations in the disk and reproduce a contact arc and an adjacent interval of strict separation. Then $\det(I-X'\cos\theta-Y'\sin\theta)$ vanishes on an interval and hence, as a trigonometric polynomial, identically. This contradicts strict separation. This elementary case of Anderson-type rigidity \cite{anderson} concerns reproduction of the arc together with the adjacent gap.
+
+The entire closed numerical range of $W$ equals its essential numerical range. Approximate any point of the former by expectations on finitely supported unit vectors $f_j$. For each $j$ choose a unit plaquette outside $Q_j$, disjoint from all heads and occupied bonds in the support. Toggle its four bonds in every state of that support. This preserves the source constraint, the head degrees and all adjacencies within the support, hence the expectation of $W$. Every resulting state contains the new plaquette, so the modified vectors eventually vanish at each fixed state. Being bounded, they converge weakly to zero. This proves equality by the weak sequence characterization \cite[p.~382]{lins}. Thus every tangent at a contact meets the essential numerical range, precisely the case excluded by the rigidity hypothesis in \cite[Theorem 1.3]{lins}.
+
+\subsection{Equivalence with six conditional distribution identities}
+There is a second interpretation of $d_*$. On arbitrary, possibly infinite subgraphs $F$ of the lattice put $N(F)=\deg_F(0)$. For each of the six unit directions $e$, write $I_e=\one_{\{0,e\}\in F}$ and $\tau_e F=(F\triangle\{\{0,e\}\})-e$. Consider laws $\nu$ supported on $\partial F=\{0\}$, with all $\nu(I_e=1)=p$ equal and
+\begin{equation}
+ \mathcal L_\nu(\tau_e F\mid I_e=1)=\mathcal L_\nu(F\mid I_{-e}=0)
+ \quad\text{for every }e. \label{eq:six}
+\end{equation}
+Here $0<p<1$ follows from $N\in\{1,3,5\}$ and the common marginal.
+\begin{cor}\label{cor:six}
+The possible values of $\mathbb E_\nu N$ in \eqref{eq:six} form exactly $[d_*,6-d_*]$.
+\end{cor}
+\begin{proof}
+Put $t=p/(1-p)$ and $b=1-2p$. By the forward and reverse conditional laws, for every cylinder function $g$,
+\begin{equation}
+ \int g(F)\dd\nu=\int t^{1-2 I_e(F)}g(\tau_e F)\dd\nu . \label{eq:weighted}
+\end{equation}
+Conversely, assuming the marginals, restriction to $I_{-e}=0$ gives \eqref{eq:six}. A contact yields such a law. Push the squared masses of the almost saturating vectors in Theorem~\ref{th:arc} to the translated bond set $F_v-x_v$ and take a weak subsequential limit on the compact product space. Escape of the head leaves exactly one odd vertex locally. Equation \eqref{eq:step} gives \eqref{eq:weighted} by the change of variables $v\mapsto v'$ in each direction, since both missing forward and missing inverse steps have vanishing mass. If $t\ne1$, take $g=1$ to get the required common marginal. At $t=1$ average the limiting law with its edge complement, which preserves parity and commutes with the six transformations.
+
+For necessity complement if needed to take $t<1$, since $t=1$ is already in the interval. Complementation sends $t$ to $1/t$ in \eqref{eq:weighted}. Independently sample an even graph $C$ in $Q_n$ with probability $t^{|C|}/A_n$. The origin component of $F\triangle C$ is infinite by parity. Choose a deterministic simple path in this difference from zero to a first exit $xy$, using only the difference and the cube. Denote the path by $H$ and its internal prefix by $J$. Send
+\[
+           (F,C)\longmapsto ((F\triangle H)-y,\ C\triangle J).
+\]
+For a given exit this map is injective. Undo the translation and restore the exit edge in the difference to recover the path. On each fixed path the change of measure from input to image is the product of the successive multipliers in \eqref{eq:weighted} and the second graph weight ratio. More explicitly the image mass divided by input mass on this path is
+\[
+            t^{|H|-2|F\cap H|}\,t^{|C\triangle J|-|C|}=t^{-1},
+\]
+since internal edges disagree and the exit was occupied in $F$. This calculation uses the product reference measure $\nu$ times the finite graph weight $t^{|C|}/A_n$ extended to every second graph, including non-even ones. It follows by iterating the bijections in \eqref{eq:weighted}, or by partitioning into finitely many path events. The output has its reverse exit vacant and second boundary $\{0\}\triangle\{x\}$. Summing the image bounds gives $1\le t(1-p) E_n=p E_n$. If $b>\bs$ then $W_n$ converges to a finite limit, so $E_n\to0$, a contradiction. Since $\mathbb E_\nu N=6p=3(1-b)$ the result follows.
+\end{proof}
+
+
+\section{Eliminating the two degree sectors separately}\label{sec:trees}
+A more local question is which part of the graph can make the edge critical. Split $\V_p$ into $V_1$ and $V_+$ according to $D_p=1$ and $D_p\in\{3,5\}$, respectively. Use this split for blocks of $A_p$. For $\lambda>1$ put
+\[
+ d_j(\lambda)=j\lambda+(6-j)/\lambda,\qquad
+ B_1=d_1 I-A_{11},\quad B_+=d_{D_p}(\lambda)-A_{++},\quad C=A_{1+}.
+\]
+Thus $L(\lambda)/\lambda$ has diagonal blocks $B_1,B_+$ and off-diagonal blocks $-C,-C^*$. The following reduces the problem to transitions between the sectors.
+
+\begin{thm}[Coupling of the sectors]\label{th:coupling}
+Both diagonal blocks have positive lower bounds locally uniform on $\lambda>1$. In fact
+\[
+ B_1\ge \frac{(25-\sqrt{605})^2}{16\cdot5^3\sqrt5}\, I,
+ \qquad B_+\ge 3(\lambda+\lambda^{-1}-2)I.
+\]
+Define
+\[
+ \Phi(\lambda)=\sup\sigma\left(A_{11}+C B_+^{-1}C^*\right).
+\]
+Then the explicit scalar branch $d_1(\lambda)=\lambda+5/\lambda$ satisfies
+\begin{equation}
+ \begin{aligned}
+ \Phi(\lambda)=d_1(\lambda)
+ &\quad\Longleftrightarrow\quad \|B_1^{-1/2} C B_+^{-1/2}\|=1
+ \quad\Longleftrightarrow\quad 1<\lambda\le\lambda_* .
+ \end{aligned} \label{eq:phi}
+\end{equation}
+For $\lambda>\lambda_*$ sufficiently close to the endpoint,
+\[
+ c(\lambda-\lambda_*)^4\le d_1(\lambda)-\Phi(\lambda)
+                  \le C'(\lambda-\lambda_*)^2
+\]
+for some $c,C'>0$. Thus the top of the spectrum leaves a known branch even though the operator inside $\Phi$ depends analytically on $\lambda$ throughout $\lambda>1$.
+\end{thm}
+\begin{proof}
+The $+$ estimate follows from $d_5\ge d_3$ and $\|A_{++}\|\le6$. For $V_1$, orient its internal edges towards increasing bond count. Each vertex has at most one parent, obtained by removing the sole occupied incident bond when that move stays in $V_1$. Every child adds a bond into a vertex of previously zero occupied degree. Forward steps preserve all occupied bonds, so they cannot return to a visited vertex. Hence forward paths are self-avoiding, with at most five choices at each step. The components are trees since a cycle would have a maximum-height vertex with two parents. Ancestry terminates since the bond count decreases.
+
+Let $U$ copy the value at each parent to its children, zero at roots. Then $A_{11}=U+U^*$ and $\|U\|\le\sqrt5$. For every vertex there are at most $5^4-20=605$ descendants four levels down. Indeed among the $5^4$ formal non-backtracking continuations (excluding the occupied direction first), for each of the five first choices there are four perpendicular second choices followed by the two opposite moves closing a square. All twenty are forbidden. Uniqueness of ancestry gives $\|U^4\|\le\sqrt{605}$. For a unit vector $f$,
+\begin{align*}
+ 25-\sqrt{605}
+ &\le \|(25 I-U^4)f\|
+ \le 4\cdot5^{3/2}\|(\sqrt5 I-U)f\|,\\
+ \|(\sqrt5 I-U)f\|^2
+ &\le 10-\sqrt5\la A_{11}\ra_f .
+\end{align*}
+This proves the claimed lower bound since $d_1\ge2\sqrt5$. The sign grading also gives the same strict improvement on $\|A_{11}\|$.
+
+Put $S=B_1-C B_+^{-1}C^*$. Completing the square gives
+\[
+ \la(f,g),\lambda^{-1} L(\lambda)(f,g)\ra
+ = \la f,Sf\ra+
+ \|B_+^{1/2}(g-B_+^{-1}C^* f)\|^2.
+\]
+In particular $S\ge0$. Since $B_+$ is bounded below, zero spectral bottom for the left side is equivalent to zero spectral bottom for $S$. Conjugate $S$ by $B_1^{-1/2}$ to obtain $I-JJ^*$ with $J=B_1^{-1/2}CB_+^{-1/2}$. This proves \eqref{eq:phi} by Theorem~\ref{th:real}.
+
+For the quantitative assertion write $u=\inf\sigma(L(\lambda)/\lambda)$ and $v=\inf\sigma(S)$. Testing with $g=B_+^{-1}C^* f$ gives $u\le v$. The triangular change of variables in the completed square and its inverse are uniformly bounded on a compact neighbourhood of $\lambda_*>1$. Thus $u\ge c'\min(v,\inf\sigma(B_+))$. As $u\to0$, this gives $v\asymp u$. Now $u=6(\lambda+\lambda^{-1})\delta(b)$, and $b=(\lambda^2-1)/(\lambda^2+1)$ has positive derivative there. Apply \eqref{eq:gap} and \eqref{eq:af}.
+\end{proof}
+
+\subsection{Excursions through the higher degrees}
+The feedback term $C B_+^{-1}C^*$ is an explicit sum over excursions through $V_+$. Write $M=d_{D_p}(\lambda)|_{V_+}$ and $r=6/d_3<1$. Then
+\[
+ B_+^{-1}=M^{-1/2}\sum_{k\ge0}
+       (M^{-1/2} A_{++} M^{-1/2})^k M^{-1/2}.
+\]
+Keeping terms through $k=m$ incurs an operator norm error of at most $36r^{m+1}/(d_3(1-r))$. This also bounds the error in $\Phi$ and is locally uniform in $\lambda>1$. The components of $V_1$ are trees of self-avoiding extensions through unoccupied vertices. For the related path trees of matching theory see \cite{path,bm}. Excursions through $V_+$ couple distinct trees.
+
+For $1<\lambda\le\lambda_*$ the spectral point $d_1(\lambda)$ belongs to the continuous spectrum of $A_{11}+CB_+^{-1}C^*$. Indeed, an eigenvector $f$ would yield a nonzero vector $(f,B_+^{-1}C^* f)$ in the kernel of $L(\lambda)$, excluded by Theorem~\ref{th:real}. The shifted self-adjoint operator therefore has dense range, and \eqref{eq:phi} excludes bounded invertibility.
+
+\section{Exact control on the square lattice}\label{sec:plane}
+We test the graph, spectrum and degree normalizations against an independent planar input. Throughout this section a superscript $(2)$ denotes the same definitions on $\Z^2$ with four incident bonds. The Hamiltonian still counts every bond once.
+
+\begin{prop}[Planar calibration]\label{pr:square}
+The positive outer real edge of the square-lattice companion is the unique positive solution of
+\begin{equation}
+ \lambda^4-2\lambda^2-1=0 . \label{eq:quartic}
+\end{equation}
+The corresponding cut, arc and degree parameters are
+\[
+ t_c^{(2)}=b_*^{(2)}=\sqrt2-1,\qquad
+ \lambda_*^{(2)}=\sqrt{1+\sqrt2},\qquad
+ d_*^{(2)}=4-2\sqrt2,\qquad
+ K_c^{(2)}=\tfrac12\log(1+\sqrt2).
+\]
+\end{prop}
+\begin{proof}
+First redo the reduction without using the planar critical value. The row argument uses $W_n\le(2n+1)^2$ and $E_n\le4(W_n-W_{n-1})$. Neither the two-colour injection nor $c(v,w)$ changes. Use $X^{(2)}=I-D/2$ and $Y^{(2)}=A/4$. The square identity now has prefactor $2(1+t)$, since the diagonal counts $D+t(4-D)$ and the off-diagonal entries are still $-\sqrt t$. Thus \eqref{eq:coarea} holds with prefactor two. The punctured degrees are $1,3$, and there are eight odd star patterns. Both the punctured square and the exterior of a square are connected, so the completion and reflection arguments apply. This proves the arc criterion with $b_*^{(2)}$ and the lower estimate $\delta^{(2)}(b)\ge q^{(2)}(b)^2/16$ for $0\le b\le1$.
+
+The pencil becomes $\lambda^2D_p-\lambda A_p+4I-D_p$. The factor multiplying the normalized form is $2(1+\lambda^2)$, so \eqref{eq:real} holds with $t_c^{(2)}$. The degree mean at the right contact is $2(1-b_*^{(2)})$. Even the sector argument has a direct check. Now $d_1(\lambda)=\lambda+3/\lambda$, $d_3(\lambda)=3\lambda+1/\lambda>4$ for $\lambda>1$, and at most $3^4-6=75$ descendants remain four levels down. In the proof of Theorem~\ref{th:coupling} replace $\sqrt5$ by $\sqrt3$, $25$ by $9$, and $605$ by $75$. This gives the equality interval of the corresponding coupled trees.
+
+To evaluate the endpoint, use the planar criticality theorem of Cimasoni and Duminil-Copin \cite[Theorem 1.1 and Example 1.3]{planar}. On the one-vertex torus with horizontal and vertical loops, all four subsets are even. Only the empty subset has zero winding modulo two. For weights $t_x,t_y$ the trivial winding sum is $1$ and the other three sectors sum to $t_x+t_y+t_xt_y$. The planar theorem equates these at criticality. In the isotropic case we therefore have
+\[
+ 1=2t_c^{(2)}+(t_c^{(2)})^2,\qquad t_c^{(2)}=(\lambda_*^{(2)})^{-2}.
+\]
+This gives \eqref{eq:quartic}. The positive activity is $\sqrt2-1$ and its transform $(1-t)/(1+t)$ equals itself. Substitution gives all displayed values. For example, the real spectrum is exactly
+\[
+ \big[-\sqrt{1+\sqrt2},-\sqrt{\sqrt2-1}\big]
+ \ \cup\ \big[\sqrt{\sqrt2-1},\sqrt{1+\sqrt2}\big].
+\]
+\end{proof}
+There is also a finite spectral interpretation in the plane. In the notation of Joseph and Boettcher \cite[Section III]{jb}, the zero-momentum Kac--Ward matrix has eigenvalue $w_{\max}=1/t_c^{(2)}=(\lambda_*^{(2)})^2$. For the square-lattice worm companion, $\lambda_*^{(2)}$ is a spectral point without an eigenvector.
+
+\clearpage
+\section{Relation to previous work}
+\noindent\textbf{Worm representations.} Worm moves and the finite-volume return identity are classical \cite{cg,dgs,ps}. Finite-volume mixing proofs encode paths by symmetric difference \cite{cg,gj}. Goldberg and Jerrum \cite[Lemma 15]{gold} follow an open path before processing cycles.
+
+Feng, Guo and Zhang \cite[Lemma 18]{fgz} bound the covariance of a test function with the number of occupied bonds in a finite even subgraph by a weighted sum of local differences. Their proof exchanges a cycle between two even subgraphs and records opposite occupancy at the crossed bond. Adding a marked edge $0x$ to the second graph in Section~2.2 for $x\ne0$ makes it even and closes our exchange path into a cycle.
+
+In Theorem~\ref{th:cut} the open path transports the mass at head zero to a multiple of the entire fixed-source measure. In \cite[eqs.~(19)--(20)]{fgz} the final sums drop the exclusion of the crossed bond. Retaining it in both endpoint rows gives the factor $1/(1+t)$ after normalization. The resulting bound holds even when susceptibility diverges.
+
+\smallskip\noindent\textbf{Single-source laws.} Panis \cite{pan} constructs the critical current with a source at infinity. Reducing the edge multiplicities modulo two gives a graph with one odd vertex. Hansen and Klausen \cite[Theorem 4.1]{hk} give boundary-independent limits for supercritical loop configurations with prescribed bulk sources. The latter result also gives existence in \eqref{eq:weighted} for $\ts<t<1$. Use boxes symmetric under exchange of $0$ and $e$, with a single bulk source at $0$ and an odd number of odd boundary vertices. Toggling $0e$ moves the source, with weight ratio $t^{1-2I_e}$ and equal normalizers by symmetry. Translate by $-e$ and pass to the common limit. Weak subsequential limits as $t\downarrow\ts$ preserve the identity on cylinder functions. Corollary~\ref{cor:six} also proves necessity for arbitrary laws satisfying the six identities.
+
+\smallskip\noindent\textbf{Spectral comparisons.} Saade, Krzakala and Zdeborov\'a \cite{skz} obtain high-temperature correlation bounds from non-backtracking operators and the Bethe Hessian on finite graphs. Qiu \cite{qiu} uses a finite-memory path bound and an infrared estimate to enclose the cubic critical point. Theorem~\ref{th:real} identifies the entire real spectrum on a graph of configurations using Theorem~\ref{th:arc}. This requires neither pressure analyticity nor the susceptibility power bound.
+
+\section*{Checks and disclosure}
+\textbf{Exact checks.} We checked every cut on the worm graphs of cycles of lengths three to six at four activities, all 32 cubic star completions, and the pencil and its blocks on finite supports. The $131072$ even edge sets on the $4\times4$ square torus give equal winding sums in $\mathbb Q(\sqrt2)$ at $t=\sqrt2-1$. These finite tests do not establish the infinite-volume results.
+
+\smallskip\noindent\textbf{Formal verification.} Lean 4 verifies selected steps, including the two-colour toggle and injection, the cut formula given row and flow bounds, sharpness given the one-bond estimate, finite-support energy and coarea, abstract operator reductions, the branching estimate under norm hypotheses and the algebra of the planar calibration.
+
+Sections 2--6 give conventional mathematical proofs of the lattice-specific steps, including the construction of the paths, operators and contact sequences. In particular, Theorem~\ref{th:arc} proves the contact criterion that the Lean spectral reduction takes as a hypothesis. We use the phase transition theorem of Duminil-Copin and Tassion \cite{dct} and the planar criticality theorem of Cimasoni and Duminil-Copin \cite{planar}. These lattice arguments and cited results have not been formalized in this project.
+
+\smallskip\noindent\textbf{AI disclosure.} K. H\"ubner directed the project. OpenAI Codex was used extensively to develop arguments, search for prior work, draft and revise the text, implement Lean proofs and run internal checks. This manuscript is primarily AI-generated. Internal checks do not constitute independent peer review.
+
+\clearpage
+\begingroup\small
+\begin{thebibliography}{10}
+\setlength\itemsep{4pt}
+\bibitem{path} M. \'Ab\'ert, P. Csikv\'ari and T. Hubai,
+\href{https://arxiv.org/abs/1405.6740}{Matching measure, Benjamini--Schramm convergence and the monomer-dimer free energy}, arXiv:1405.6740, Section 2.
+\bibitem{af} M. Aizenman and R. Fern\'andez,
+\href{https://webspace.science.uu.nl/~ferna107/papers/_86_Aiz_Fern_highd.pdf}{On the critical behavior of the magnetization in high-dimensional Ising models},
+J. Stat. Phys. \textbf{44} (1986), 393--454. See Appendix A, pp.\ 441--443.
+\bibitem{bm} F. Bencs and A. M\'esz\'aros,
+\href{https://arxiv.org/abs/2005.12107}{Atoms of the matching measure}, arXiv:2005.12107, Section 2.
+\bibitem{anderson} R. Birbonshi, I. M. Spitkovsky and P. D. Srivastava,
+\href{https://arxiv.org/abs/1705.08223}{A note on Anderson's theorem in the infinite-dimensional setting}, arXiv:1705.08223.
+\bibitem{planar} D. Cimasoni and H. Duminil-Copin,
+\href{https://doi.org/10.1214/EJP.v18-2352}{The critical temperature for the Ising model on planar doubly periodic graphs}, Electron. J. Probab. \textbf{18} (2013), no.~44, 1--18.
+\bibitem{cg} A. Collevecchio, T. M. Garoni, T. Hyndman and D. Tokarev,
+\href{https://doi.org/10.1007/s10955-016-1572-2}{The worm process for the Ising model is rapidly mixing}, J. Stat. Phys. \textbf{164} (2016), 1082--1102.
+\bibitem{dgs} Y. Deng, T. M. Garoni and A. D. Sokal,
+\href{https://doi.org/10.1103/PhysRevLett.99.110601}{Dynamic critical behavior of the worm algorithm for the Ising model}, Phys. Rev. Lett. \textbf{99} (2007), 110601.
+\bibitem{dct} H. Duminil-Copin and V. Tassion,
+\href{https://arxiv.org/abs/1502.03050}{A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model}, arXiv:1502.03050.
+\bibitem{fgz} W. Feng, H. Guo and Y. Zhang,
+\href{https://arxiv.org/abs/2609.26197v2}{An $\widetilde{O}(n^2)$-time sampler for zero-field ferromagnetic Ising models}, arXiv:2609.26197v2 (2026).
+\bibitem{gold} L. A. Goldberg and M. Jerrum,
+\href{https://doi.org/10.1145/3337785}{Approximating pairwise correlations in the Ising model}, ACM Trans. Comput. Theory \textbf{11} (2019), no.~4, Art.~23.
+\bibitem{ghs} R. B. Griffiths, C. A. Hurst and S. Sherman,
+Concavity of magnetization of an Ising ferromagnet in a positive external field, J. Math. Phys. \textbf{11} (1970), 790--795.
+\bibitem{gj} H. Guo and M. Jerrum,
+\href{https://homepages.inf.ed.ac.uk/hguo/papers/IsingRC.pdf}{Random cluster dynamics for the Ising model is rapidly mixing},
+Ann. Appl. Probab. \textbf{28} (2018), 1292--1313.
+\bibitem{hk} U. T. Hansen and F. R. Klausen,
+\href{https://arxiv.org/abs/2603.28520}{The supercritical loop $O(1)$ and random current models: uniqueness and mixing}, arXiv:2603.28520 (2026).
+\bibitem{jb} D. N. Joseph and I. Boettcher,
+\href{https://doi.org/10.1103/svhn-yfv1}{Exact critical-temperature bounds for two-dimensional Ising models}, Phys. Rev. E \textbf{113} (2026), 064113.
+\bibitem{ks} D. G. Kelly and S. Sherman,
+\href{https://doi.org/10.1063/1.1664600}{General Griffiths' inequalities on correlations in Ising ferromagnets}, J. Math. Phys. \textbf{9} (1968), 466--484.
+\bibitem{lins} B. Lins,
+\href{https://doi.org/10.7153/oam-2021-15-26}{Numerical ranges encircled by analytic curves}, Oper. Matrices \textbf{15} (2021), 381--386.
+\bibitem{ott} S. Ott,
+\href{https://arxiv.org/abs/1905.12928}{Weak mixing and analyticity of the pressure in the Ising model}, arXiv:1905.12928.
+\bibitem{pan} R. Panis,
+\href{https://doi.org/10.1007/s00440-025-01452-y}{The incipient infinite cluster of the FK-Ising model in dimensions $d\ge3$ and the susceptibility of the high-dimensional Ising model}, Probab. Theory Relat. Fields \textbf{194} (2026), 2055--2097.
+\bibitem{ps} N. Prokof'ev and B. Svistunov,
+\href{https://arxiv.org/abs/cond-mat/0103146}{Worm algorithms for classical statistical models}, Phys. Rev. Lett. \textbf{87} (2001), 160601.
+\bibitem{qiu} Z. Qiu,
+\href{https://arxiv.org/abs/2611.31872}{Upper and lower bounds for the critical point of the three-dimensional Ising model}, arXiv:2611.31872 (2026).
+\bibitem{skz} A. Saade, F. Krzakala and L. Zdeborov\'a,
+\href{https://doi.org/10.1088/1742-5468/aa6f1e}{Spectral bounds for the Ising ferromagnet on an arbitrary given graph}, J. Stat. Mech. (2017), 053403.
+\end{thebibliography}
+\endgroup
+\end{document}
