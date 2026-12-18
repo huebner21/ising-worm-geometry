@@ -10,7 +10,7 @@ When reusing the work, credit K. Hübner, link to the [source](https://github.co
 
 ## Code
 
-This notice does not grant a new license for the Lean sources, scripts or other files outside the manuscript.
+The original Lean source files, Python and shell scripts, and build configuration by K. Hübner are licensed under the [Apache License, Version 2.0](LICENSES/Apache-2.0.txt) (Apache-2.0). This grant is limited to the rights held by the contributor. The third-party exceptions below take precedence.
 
 ## Third-party material
 
